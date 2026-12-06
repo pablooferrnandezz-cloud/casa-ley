@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Ley · la carta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cena real, luz de velas, nada de dibujo
+   IDEA: la foto de unas manos sujetando la carta abierta, con las hojas de Casa Ley impresas en su papel
+   PICTURE: la foto a pantalla completa; las dos hojas encajadas en perspectiva y fundidas con el papel
+   COLOUR and TYPE: los de la foto; la carta conserva su tipografía
+   LAYOUT: escena completa, controles abajo, pista arriba */
+:root{color-scheme:dark;--ui:#F7F2E8;--amber:#E9B44C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#140d08;color:var(--ui);font:15px/1.4 'Work Sans',system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.back{position:fixed;inset:-40px;background:url(foto.jpg) center/cover;filter:blur(30px) brightness(.55)}
+.stage{position:fixed;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden}
+.stage.grab{cursor:grabbing}
+.scene{position:absolute;left:0;top:0;width:2720px;height:1536px;transform-origin:0 0}
+.scene.ease{transition:transform 2s cubic-bezier(.45,.05,.2,1)}
+.dim{position:absolute;left:0;top:0;width:2720px;height:1536px;pointer-events:none;overflow:visible}
+.dim path{fill:rgba(8,5,3,.62);opacity:0;transition:opacity 2s ease;filter:url(#soft)}
+.dim path.on{opacity:1}
+.photo{position:absolute;inset:0;width:2720px;height:1536px;display:block}
+.sheet{position:absolute;left:0;top:0;width:1270px;height:1587px;transform-origin:0 0;mix-blend-mode:multiply;opacity:.94;pointer-events:none}
+.sheet .in{position:absolute;left:113px;top:55px;width:1123px;height:1587px;transform:scale(.93);transform-origin:0 0}
+.sheet .in>div{background:transparent!important}
+.flame{position:absolute;left:840px;top:1210px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,90,.35),rgba(255,160,60,0) 70%);mix-blend-mode:screen;animation:fl 2.4s ease-in-out infinite alternate;pointer-events:none}
+@keyframes fl{0%{opacity:.55;transform:scale(1)}40%{opacity:.8}70%{opacity:.6;transform:scale(1.04)}100%{opacity:.9;transform:scale(.98)}}
+</style>
+<div class="back" aria-hidden="true"></div>
+<main class="stage" id="stage" aria-label="Foto de la carta de Casa Ley abierta, sujeta con las dos manos en un restaurante. Rueda o pellizco para hacer zoom.">
+<div class="scene" id="scene">
+<img class="photo" src="foto.jpg" alt="Unas manos sujetan una carta abierta en un restaurante con velas">
+<div class="sheet" id="s1" aria-label="Hoja 1"><div class="in"><div style="width: 1123px; height: 1587px; box-sizing: border-box; padding: 44px 64px 36px; background: #F7F2E8; color: #1E2B25; font-family: 'Work Sans', sans-serif; display: flex; flex-direction: column; gap: 20px">
+
+<header style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; border-top: 3px double #1E2B25; border-bottom: 3px double #1E2B25; padding: 14px 0 12px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600">Ley 34/1988, de 11 de noviembre, General de Publicidad</p>
+<h1 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 92px; line-height: 1; color: #8B2635">Casa Ley</h1>
+<p style="margin: 0; font-family: 'DM Serif Display', serif; font-style: italic; font-size: 26px">Cocina de mercado desde 1988</p>
+<p style="margin: 2px 0 0; font-size: 14px; color: #4A524D">Lo que se puede y no se puede anunciar en España, para quien nunca ha estudiado publicidad ni derecho. Marcas inventadas.</p>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid #1E2B25; padding-bottom: 6px">
+<h2 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 36px">Aperitivo de la casa</h2>
+<span style="font-size: 14px; font-weight: 700; color: #8B2635; letter-spacing: 0.06em">ARTS. 1 y 2</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5">
+<p style="margin: 0"><strong>¿Para qué sirve? (art. 1)</strong> Pone las reglas de cocina de todos los anuncios en España, para proteger a quien los ve y a las empresas que compiten limpio. Nació en 1988 para adaptarnos a Europa. No cocina sola: la acompañan la Ley de Competencia Desleal y las normas especiales de cada sector.</p>
+<p style="margin: 0"><strong>¿Qué es publicidad? (art. 2)</strong> Cualquier mensaje de una persona o empresa, pública o privada, lanzado desde su negocio o profesión «con el fin de promover de forma directa o indirecta la contratación» de productos, servicios, derechos u obligaciones. Cartel, post patrocinado o cuña de radio: si busca que compres, es publicidad.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="background: #1E2B25; color: #F7F2E8; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600">Quien paga la cuenta · art. 2</p>
+<p style="margin: 0; font-family: 'DM Serif Display', serif; font-size: 28px">El anunciante</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45">La persona o empresa que lanza el mensaje desde su negocio porque quiere vender. Ej.: la Panadería Miga de Oro, que quiere vender más pan.</p>
+</div>
+<div style="border: 2px solid #1E2B25; padding: 10px 16px; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; color: #8B2635">El comensal · art. 2</p>
+<p style="margin: 0; font-family: 'DM Serif Display', serif; font-size: 28px">El destinatario</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45">A quien va dirigido el anuncio y también a quien le llega sin buscarlo: el vecino que ve el cartel de Miga de Oro.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid #1E2B25; padding-bottom: 6px">
+<h2 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 36px">Platos retirados de la carta <span style="font-family: 'Work Sans', sans-serif; font-size: 15px; color: #4A524D">· si una marca los sirve, su anuncio es publicidad ilícita</span></h2>
+<span style="font-size: 14px; font-weight: 700; color: #8B2635; letter-spacing: 0.06em">ART. 3, LETRAS a–e</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; row-gap: 14px">
+
+<article style="position: relative; border-top: 2px solid #1E2B25; padding-top: 10px; display: flex; flex-direction: column; gap: 6px">
+<span style="position: absolute; top: 12px; right: 0; transform: rotate(-7deg); border: 3px solid #8B2635; color: #8B2635; font-weight: 700; font-size: 14px; letter-spacing: 0.16em; padding: 3px 8px">RETIRADO</span>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #8B2635; letter-spacing: 0.08em">ART. 3.a</p>
+<h3 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 26px; padding-right: 120px">Tartar de dignidad</h3>
+<p style="margin: 0; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600">Contra la dignidad y la Constitución</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45">Anuncios que pisotean la dignidad o la igualdad: la mujer como simple objeto o en estereotipos que alimentan la violencia; estereotipos sexistas, racistas, estéticos, homófobos, tránsfobos o por discapacidad; discriminar a menores; promover la prostitución o la gestación subrogada.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; background: #EDE5D3; padding: 8px 10px"><em>En la mesa:</em> Neumáticos Rayo pone a una modelo en bikini sobre una rueda. Su cuerpo no tiene nada que ver con el producto.</p>
+</article>
+
+<article style="position: relative; border-top: 2px solid #1E2B25; padding-top: 10px; display: flex; flex-direction: column; gap: 6px">
+<span style="position: absolute; top: 12px; right: 0; transform: rotate(-7deg); border: 3px solid #8B2635; color: #8B2635; font-weight: 700; font-size: 14px; letter-spacing: 0.16em; padding: 3px 8px">RETIRADO</span>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #8B2635; letter-spacing: 0.08em">ART. 3.b</p>
+<h3 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 26px; padding-right: 120px">Menú infantil trampa</h3>
+<p style="margin: 0; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600">Dirigida a menores aprovechando su inexperiencia</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45">Empujar a niños y niñas a comprar aprovechando que se lo creen todo, o ponerlos a convencer a sus padres. Tampoco vale mostrarlos en peligro sin motivo ni engañar sobre lo que hace el producto o lo seguro que es.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; background: #EDE5D3; padding: 8px 10px"><em>En la mesa:</em> el juguete Dino-Blaster: «¡Todos tus amigos ya lo tienen! Insiste hasta que papá y mamá te lo compren».</p>
+</article>
+
+<article style="position: relative; border-top: 2px solid #1E2B25; padding-top: 10px; display: flex; flex-direction: column; gap: 6px">
+<span style="position: absolute; top: 12px; right: 0; transform: rotate(-7deg); border: 3px solid #8B2635; color: #8B2635; font-weight: 700; font-size: 14px; letter-spacing: 0.16em; padding: 3px 8px">RETIRADO</span>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #8B2635; letter-spacing: 0.08em">ART. 3.c</p>
+<h3 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 26px; padding-right: 120px">Sorbete invisible</h3>
+<p style="margin: 0; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600">Publicidad subliminal</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45">El anuncio que te comes sin enterarte. Explicado a fondo en la hoja 2: «Contiene trazas invisibles» (art. 4).</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; background: #EDE5D3; padding: 8px 10px"><em>En la mesa:</em> Refrescos Glup esconde su lata en un fotograma de una película que dura una fracción de segundo.</p>
+</article>
+
+<article style="position: relative; border-top: 2px solid #1E2B25; padding-top: 10px; display: flex; flex-direction: column; gap: 6px">
+<span style="position: absolute; top: 12px; right: 0; transform: rotate(-7deg); border: 3px solid #8B2635; color: #8B2635; font-weight: 700; font-size: 14px; letter-spacing: 0.16em; padding: 3px 8px">RETIRADO</span>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #8B2635; letter-spacing: 0.08em">ART. 3.d</p>
+<h3 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 26px; padding-right: 120px">Plato sin licencia</h3>
+<p style="margin: 0; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600">Incumple las reglas de productos especiales</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45">Hay productos con recetario propio (alcohol, medicamentos, apuestas…). Saltarse esas normas es ilícito. Lista en la hoja 2: «Carta de licores» (art. 5).</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; background: #EDE5D3; padding: 8px 10px"><em>En la mesa:</em> Ginebra Nébula (40°) se anuncia en la tele a las 21:00. Con más de 20° solo puede emitirse de 1:00 a 5:00.</p>
+</article>
+
+<article style="position: relative; grid-column: span 2; border-top: 2px solid #1E2B25; padding-top: 10px; display: flex; flex-direction: column; gap: 8px">
+<span style="position: absolute; top: 12px; right: 0; transform: rotate(-7deg); border: 3px solid #8B2635; color: #8B2635; font-weight: 700; font-size: 14px; letter-spacing: 0.16em; padding: 3px 8px">RETIRADO</span>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #8B2635; letter-spacing: 0.08em">ART. 3.e</p>
+<h3 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 26px; padding-right: 120px">Trampantojo de la casa, en tres versiones</h3>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.45; max-width: 800px">Publicidad engañosa, desleal y agresiva. Esta ley no la detalla: la considera competencia desleal y la remite a la Ley 3/1991, de Competencia Desleal.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<p style="margin: 0; font-size: 14px; line-height: 1.45; background: #EDE5D3; padding: 8px 10px"><strong>Engañosa:</strong> te hace creer algo falso. Zumos Huerta pone «100 % natural, sin azúcar» en el envase, pero el zumo lleva azúcar añadido y colorantes.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; background: #EDE5D3; padding: 8px 10px"><strong>Desleal:</strong> juega sucio con la competencia. Brasa Real dice sin pruebas que la carne de Burger Mesón «da asco».</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; background: #EDE5D3; padding: 8px 10px"><strong>Agresiva:</strong> te presiona o acosa. El gimnasio TitánFit te llama diez veces al día hasta que firmas.</p>
+</div>
+</article>
+
+</div>
+</section>
+
+<footer style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 3px double #1E2B25; padding-top: 12px; font-size: 13px">
+<span>Hoja 1 de 2 · Casa Ley</span>
+<span style="font-weight: 600">Da la vuelta → trazas invisibles · carta de licores · reclamaciones · maridajes</span>
+</footer>
+
+</div></div></div>
+<div class="sheet" id="s2" aria-label="Hoja 2"><div class="in"><div style="width: 1123px; height: 1587px; box-sizing: border-box; padding: 44px 64px 36px; background: #F7F2E8; color: #1E2B25; font-family: 'Work Sans', sans-serif; display: flex; flex-direction: column; gap: 16px">
+
+<header style="display: flex; justify-content: space-between; align-items: baseline; border-top: 3px double #1E2B25; border-bottom: 3px double #1E2B25; padding: 10px 0">
+<span style="font-family: 'DM Serif Display', serif; font-size: 40px; color: #8B2635">Casa Ley</span>
+<span style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600">Hoja 2 · Especialidades, reclamaciones y maridajes</span>
+</header>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid #1E2B25; padding-bottom: 6px">
+<h2 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 30px">Contiene trazas invisibles</h2>
+<span style="font-size: 14px; font-weight: 700; color: #8B2635">ART. 4</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5"><strong>La publicidad subliminal</strong> es el anuncio que entra por la puerta de atrás: imágenes, sonidos o mensajes tan rápidos, tan flojos o tan escondidos que tus sentidos los captan, pero tú no eres consciente de haberlos visto u oído.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5">Si no sabes que te están anunciando algo, no puedes defenderte ni decidir libremente. Por eso está prohibida siempre (art. 3.c).</p>
+<div style="border: 2px dashed #1E2B25; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700">Información sobre alérgenos</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45">Un fotograma de Refrescos Glup de una fracción de segundo metido en una película. Un «compra» susurrado casi sin volumen bajo la música de un anuncio de Perfumes Aura. No los notas, pero te llegan.</p>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid #1E2B25; padding-bottom: 6px">
+<h2 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 30px">Carta de licores y recetas</h2>
+<span style="font-size: 14px; font-weight: 700; color: #8B2635">ART. 5</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5">Productos con recetario propio: su publicidad puede tener normas especiales o necesitar permiso previo de la Administración.</p>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5">
+<li>Productos sanitarios y los sometidos a reglas técnico-sanitarias.</li>
+<li>Lo que pueda poner en riesgo tu salud, seguridad o dinero.</li>
+<li>Juegos de suerte, envite o azar (apuestas, casinos, loterías).</li>
+<li>Medicamentos, estupefacientes y psicotrópicos (también veterinarios).</li>
+<li>Bebidas alcohólicas.</li>
+</ul>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #4A524D">Si la Administración deniega el permiso, debe explicar por qué; si no contesta a tiempo, se entiende concedido. Saltarse estas normas es además una infracción de consumo y sanidad (art. 5.6).</p>
+</section>
+
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+<div style="background: #1E2B25; color: #F7F2E8; padding: 14px 18px; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600">Ejemplo 1 · Licor de la casa</p>
+<p style="margin: 0; font-family: 'DM Serif Display', serif; font-size: 26px">Ginebra Nébula, 40°</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45">Con más de 20°, en tele, radio o vídeo solo de 1:00 a 5:00, y nunca donde esté prohibido venderla o beberla. La cerveza Lúpula (5°) sigue la ley audiovisual.</p>
+</div>
+<div style="background: #1E2B25; color: #F7F2E8; padding: 14px 18px; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600">Ejemplo 2 · Solo con receta</p>
+<p style="margin: 0; font-family: 'DM Serif Display', serif; font-size: 26px">Jarabe TosFin</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45">Un medicamento solo se anuncia como diga su propia ley. Por eso ves anuncios de jarabes sin receta, pero nunca de un antibiótico.</p>
+</div>
+</div>
+
+<section style="border: 2px solid #1E2B25; background: #FFFDF8; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid #1E2B25; padding-bottom: 6px">
+<h2 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 30px">Hoja de reclamaciones <span style="font-family: 'Work Sans', sans-serif; font-size: 15px; color: #4A524D">· ¿te han servido un anuncio ilícito?</span></h2>
+<span style="font-size: 14px; font-weight: 700; color: #8B2635">ART. 6</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5">Esta ley no crea acciones propias: remite a las de la <strong>Ley 3/1991, de Competencia Desleal</strong> (cap. IV), ante los juzgados. Puede reclamar quien salga perjudicado, como una empresa rival o una asociación de consumidores. Se puede pedir al juez que:</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 20px; font-size: 14px; line-height: 1.4">
+<p style="margin: 0">☐ declare que el anuncio es ilícito</p>
+<p style="margin: 0">☐ lo pare (cesación) o lo prohíba antes de salir</p>
+<p style="margin: 0">☐ elimine los efectos que ya ha causado</p>
+<p style="margin: 0">☐ obligue a rectificar lo engañoso</p>
+<p style="margin: 0">☐ ordene indemnizar los daños</p>
+<p style="margin: 0">☐ haga devolver lo ganado injustamente</p>
+</div>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.45">Si además el anuncio incumple lo que exige la ley, junto a la cesación se puede pedir anular el contrato, exigir que se cumpla, resolverlo o recuperar el dinero.</p>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.45; background: #EDE5D3; padding: 8px 10px"><strong>Imagen vejatoria de la mujer o gestación subrogada:</strong> también pueden reclamar (las cuatro primeras acciones) la Delegación del Gobierno para la Violencia de Género, el Instituto de la Mujer o su equivalente autonómico, las asociaciones de defensa de la mujer sin socios con ánimo de lucro y el Ministerio Fiscal.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid #1E2B25; padding-bottom: 6px">
+<h2 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 30px">Maridajes de la casa <span style="font-family: 'Work Sans', sans-serif; font-size: 15px; color: #4A524D">· los cuatro contratos publicitarios</span></h2>
+<span style="font-size: 14px; font-weight: 700; color: #8B2635">TÍTULO III · ARTS. 7–24</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5">Dos normas de la casa para todos: nadie puede librarse por contrato de responder ante terceros por el anuncio (art. 11), y ninguna cláusula puede garantizar que el anuncio vaya a vender (art. 12).</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px">
+
+<article style="border-top: 2px solid #1E2B25; padding-top: 8px; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #8B2635">ART. 13</p>
+<h3 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 24px">Contrato de publicidad</h3>
+<p style="margin: 0; font-size: 15px; font-weight: 600">Anunciante + Agencia</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45">El anunciante paga. La agencia crea, prepara o programa la campaña y la ejecuta.<br><em>Ej.: Miga de Oro contrata a la agencia Brote Studio.</em></p>
+</article>
+
+<article style="border-top: 2px solid #1E2B25; padding-top: 8px; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #8B2635">ART. 17</p>
+<h3 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 24px">Contrato de difusión</h3>
+<p style="margin: 0; font-size: 15px; font-weight: 600">Medio + Anunciante o agencia</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45">El anunciante o la agencia paga según tarifa. El medio cede espacio o tiempo (una página, 20 segundos de radio) y lo emite.<br><em>Ej.: Brote Studio compra cuñas en Radio Faro.</em></p>
+</article>
+
+<article style="border-top: 2px solid #1E2B25; padding-top: 8px; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #8B2635">ARTS. 20 Y 21</p>
+<h3 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 24px">Contrato de creación</h3>
+<p style="margin: 0; font-size: 15px; font-weight: 600">Creativo + Anunciante o agencia</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45">Quien encarga paga. El creativo idea y elabora la campaña o una pieza; salvo pacto, los derechos de explotación pasan en exclusiva a quien paga.<br><em>Ej.: la ilustradora Lía Mar dibuja la mascota de Miga de Oro.</em></p>
+</article>
+
+<article style="border-top: 2px solid #1E2B25; padding-top: 8px; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #8B2635">ART. 22</p>
+<h3 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 24px">Contrato de patrocinio</h3>
+<p style="margin: 0; font-size: 15px; font-weight: 600">Patrocinador + Patrocinado</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45">El patrocinador da dinero para una actividad deportiva, benéfica, cultural o científica. El patrocinado colabora en su publicidad.<br><em>Ej.: Miga de Oro paga las camisetas del CD Barrio Alto y su logo va en el pecho.</em></p>
+</article>
+
+</div>
+</section>
+
+<footer style="margin-top: auto; display: flex; flex-direction: column; gap: 6px; border-top: 3px double #1E2B25; padding-top: 10px; font-size: 13px; line-height: 1.45">
+<p style="margin: 0"><strong style="color: #8B2635">Cocina cerrada por reformas:</strong> antes la ley tenía un Título IV (arts. 25–33) con sus propios juicios para frenar anuncios ilícitos. En 2010 se eliminó (Ley 29/2009) y ahora se reclama por la Ley de Competencia Desleal, como explica la hoja de reclamaciones. En esa reforma los arts. 23 y 24 quedaron vacíos porque su contenido pasó a los arts. 21 y 22.</p>
+<div style="display: flex; justify-content: space-between; gap: 20px; color: #4A524D">
+<span>Fuente: Ley 34/1988, General de Publicidad (BOE-A-1988-26156), texto consolidado.</span>
+<span>Pablo Suñé Fernández · 2.º Marketing y Publicidad</span>
+</div>
+</footer>
+
+</div></div></div>
+<div class="flame" aria-hidden="true"></div>
+<svg class="dim" viewBox="0 0 2720 1536" aria-hidden="true"><defs><filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="55"/></filter></defs><path id="d1" fill-rule="evenodd" d=""/><path id="d2" fill-rule="evenodd" d=""/></svg>
+</div>
+</main>
+
+<style>
+.stage.away{transition:transform 1.7s cubic-bezier(.5,0,.3,1),opacity 1.5s ease .2s;transform:perspective(1400px) translateY(75%) rotateX(32deg) scale(.82);opacity:0;pointer-events:none}
+.stage.back-in{transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity 1s ease}
+.hud{transition:opacity .6s}.hud.gone{opacity:0;pointer-events:none}.hud.gone *{pointer-events:none!important}
+.bar button.end{background:#8B2635;border-color:#8B2635;color:#fff}
+.mesa{position:fixed;inset:0;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 0s 1.4s;overflow:hidden;background:#140d08}
+.mesa.on{opacity:1;visibility:visible;transition:opacity 1.4s ease}
+.mesa-img{position:absolute;inset:-2%;background:url(mesa.jpg) center/cover;transform:scale(1.1);transition:transform 7s cubic-bezier(.2,.6,.2,1);transform-origin:42.8% 67.8%}
+.mesa-img.lowres{filter:blur(2.5px) saturate(1.05)}
+.mesa.on .mesa-img{transform:scale(1)}
+.mesa.push .mesa-img{transform:scale(1.55);filter:blur(5px)}
+.toast{position:absolute;left:50%;top:9vh;transform:translate(-50%,-8px);margin:0;padding:10px 18px;border-radius:12px;background:rgba(20,14,10,.72);backdrop-filter:blur(6px);font:italic 22px 'DM Serif Display',serif;color:#f3e3c2;opacity:0;transition:opacity .8s,transform .8s;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<section class="mesa" id="mesa" aria-hidden="true"><div class="mesa-img lowres" id="mesaImg"></div><p class="toast" id="toast"></p></section>
+
+<style>
+.phone{position:fixed;left:50%;bottom:3vh;width:390px;height:844px;margin-left:-195px;transform-origin:50% 100%;transform:translateY(130%) rotate(4deg) scale(var(--ps,1));transition:transform 1.3s cubic-bezier(.2,.75,.25,1);z-index:5;visibility:hidden}
+.phone.on{visibility:visible;transform:translateY(0) rotate(-1.5deg) scale(var(--ps,1))}
+.phone.on.flat{transform:translateY(0) rotate(0) scale(var(--ps,1))}
+.ph-frame{position:absolute;inset:0;border-radius:62px;padding:13px;background:linear-gradient(145deg,#4a4a4d,#1c1c1e 30%,#2c2c2e 70%,#5a5a5e);box-shadow:0 0 0 2px #0b0b0c inset,0 40px 90px rgba(0,0,0,.6),0 10px 30px rgba(0,0,0,.5)}
+.ph-frame::before{content:"";position:absolute;right:-3px;top:210px;width:4px;height:96px;border-radius:2px;background:#3a3a3d}
+.ph-frame::after{content:"";position:absolute;left:-3px;top:180px;width:4px;height:60px;border-radius:2px;background:#3a3a3d;box-shadow:0 80px 0 #3a3a3d}
+.ph-screen{position:relative;width:100%;height:100%;border-radius:50px;overflow:hidden;background:#000}
+.island{position:absolute;left:50%;top:11px;width:122px;height:35px;margin-left:-61px;border-radius:20px;background:#000;z-index:9}
+.cam{position:absolute;inset:0;overflow:hidden;background:#000}
+.cam-world{position:absolute;inset:-20px;animation:shake 3.2s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(3px,-2px) rotate(.3deg)}50%{transform:translate(-2px,3px) rotate(-.2deg)}75%{transform:translate(2px,1px) rotate(.25deg)}}
+.cam-bg{position:absolute;inset:0;background-image:url(mesa.jpg);background-repeat:no-repeat;filter:blur(7px) brightness(.95)}
+.stand{position:absolute;left:50%;top:46%;width:228px;margin-left:-114px;transform:translateY(-50%) perspective(700px) rotateX(9deg);background:#fbfaf6;border-radius:10px;padding:18px 18px 12px;box-shadow:0 18px 30px rgba(0,0,0,.45),0 2px 0 #d9d4c8;text-align:center;font:600 12px 'Work Sans',sans-serif;color:#1E2B25;letter-spacing:.04em}
+.stand svg{display:block;width:100%;height:auto}
+.stand b{display:block;margin-top:8px;font:400 18px 'DM Serif Display',serif;color:#8B2635;letter-spacing:0}
+.stand-base{position:absolute;left:-6px;right:-6px;bottom:-14px;height:16px;border-radius:3px;background:linear-gradient(#a3703f,#6e4524)}
+.brackets{position:absolute;left:50%;top:46%;width:300px;height:300px;margin:-150px 0 0 -150px;transition:all .6s cubic-bezier(.3,.7,.2,1);opacity:.85}
+.brackets i{position:absolute;width:46px;height:46px;border:4px solid #fff;border-radius:6px}
+.brackets i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.brackets i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.brackets i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.brackets i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.cam.found .brackets{width:238px;height:238px;margin:-150px 0 0 -119px;opacity:1}
+.cam.found .brackets i{border-color:#E9B44C}
+.cam-hint{position:absolute;left:0;right:0;bottom:120px;text-align:center;color:#fff;font:600 15px 'Work Sans',sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.cam-shutter{position:absolute;left:50%;bottom:34px;width:70px;height:70px;margin-left:-35px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.25)}
+.banner{position:absolute;left:12px;right:12px;top:58px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:22px;background:rgba(245,242,236,.92);backdrop-filter:blur(14px);color:#1c1c1e;font:14px/1.3 'Work Sans',sans-serif;transform:translateY(-260%);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .3s,background .2s;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.banner.on{transform:translateY(0);opacity:1}.banner.tap{background:rgba(220,214,204,.95)}
+.banner .ic{flex:none;width:40px;height:40px;border-radius:10px;background:#8B2635;color:#F7F2E8;display:grid;place-items:center;font:400 20px 'DM Serif Display',serif}
+.banner b{display:block;font-weight:700}
+@media(max-width:520px){.phone{left:0;bottom:0;margin:0;width:100vw;height:100dvh;transform:translateY(110%);--ps:1}.phone.on,.phone.on.flat{transform:none}.ph-frame{border-radius:0;padding:0;background:#000;box-shadow:none}.ph-frame::before,.ph-frame::after,.island{display:none}.ph-screen{border-radius:0}}
+</style>
+
+<style>
+.app{position:absolute;inset:0;background:#F7F2E8;color:#1E2B25;font:16px/1.5 'Work Sans',sans-serif;transform:translateY(100%);transition:transform .75s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;z-index:4}
+.app.on{transform:none}
+.a-top{padding:58px 22px 14px;background:#1E2B25;color:#F7F2E8;flex:none}
+.a-top .row{display:flex;justify-content:space-between;align-items:baseline}
+.a-brand{font:400 26px 'DM Serif Display',serif;color:#f0d9a8}
+.a-count{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.a-prog{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:12px}
+.a-prog i{height:5px;border-radius:3px;background:rgba(247,242,232,.22)}
+.a-prog i.ok{background:#7fc8a0}.a-prog i.ko{background:#e07a86}.a-prog i.now{background:#E9B44C}
+.a-body{flex:1;overflow-y:auto;padding:20px 20px 28px;display:flex;flex-direction:column;gap:14px}
+.ticket2{background:#fff;border-radius:18px;padding:18px 18px 20px;box-shadow:0 6px 18px rgba(30,43,37,.1);position:relative}
+.ticket2 .lab{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8B2635}
+.ticket2 h2{margin:4px 0 6px;font:400 27px/1.1 'DM Serif Display',serif}
+.ticket2 p{margin:0;font-size:16px}
+.q{font-weight:600;font-size:15px;color:#4A524D;margin:0}
+.opts2{display:grid;gap:9px}
+.opts2 button{display:flex;gap:10px;align-items:center;width:100%;min-height:52px;padding:11px 14px;border-radius:14px;border:1.5px solid #d8d0bf;background:#fffdf8;color:#1E2B25;font:600 15px/1.3 'Work Sans',sans-serif;text-align:left;cursor:pointer}
+.opts2 button .k{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:#EDE5D3;font-weight:700;font-size:14px}
+.opts2 button.right{background:#1D6B45;border-color:#1D6B45;color:#fff}.opts2 button.right .k{background:rgba(255,255,255,.2)}
+.opts2 button.wrong{background:#8B2635;border-color:#8B2635;color:#fff}.opts2 button.wrong .k{background:rgba(255,255,255,.2)}
+.opts2 button:disabled{cursor:default}.opts2 button:disabled:not(.right):not(.wrong){opacity:.5}
+.opts2 button:focus-visible,.cta:focus-visible{outline:3px solid #E9B44C;outline-offset:2px}
+.sheet2{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:20px 22px 30px;box-shadow:0 -10px 30px rgba(0,0,0,.18);transform:translateY(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:6}
+.sheet2.on{transform:none}
+.sheet2 h3{margin:0;font:400 26px 'DM Serif Display',serif}
+.sheet2.ok h3{color:#1D6B45}.sheet2.ko h3{color:#8B2635}
+.sheet2 .art{display:inline-block;margin:6px 0 8px;padding:3px 10px;border-radius:99px;background:#EDE5D3;font-size:13px;font-weight:700;color:#8B2635}
+.sheet2 p{margin:0 0 16px;font-size:15px}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:14px;border:0;background:#1E2B25;color:#F7F2E8;font:700 16px 'Work Sans',sans-serif;cursor:pointer}
+.cta.alt{background:transparent;border:1.5px solid #1E2B25;color:#1E2B25}
+.cta.wine{background:#8B2635}
+.hero{text-align:center;padding:10px 4px;display:grid;gap:12px}
+.hero h2{margin:0;font:400 34px/1.05 'DM Serif Display',serif}
+.hero p{margin:0;color:#4A524D}
+.plate{width:150px;height:150px;margin:6px auto 0;border-radius:50%;background:radial-gradient(circle at 50% 50%,#fff 0 46%,#ece6d8 47% 49%,#fff 50% 64%,#ddd5c4 65% 66%,#f6f2ea 67%);box-shadow:0 12px 24px rgba(30,43,37,.18);display:grid;place-items:center;font:400 46px 'DM Serif Display',serif;color:#8B2635}
+.stars2{font-size:40px;letter-spacing:6px;color:#E9B44C}.stars2 span{color:#d8d0bf}
+.sum{display:grid;gap:6px;text-align:left;background:#fff;border-radius:16px;padding:14px 16px;font-size:14px}
+.sum div{display:flex;justify-content:space-between;gap:10px}.sum b{font-variant-numeric:tabular-nums}
+</style>
+<style>
+.qrbig{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:22px;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s 1.2s;z-index:6;padding:20px}
+.qrbig.on{opacity:1;visibility:visible;transition:opacity 1.2s ease}
+.qcard{position:relative;width:min(380px,78vw,52vh);background:#fdfcf8;border-radius:16px;padding:clamp(28px,4vh,40px) clamp(28px,4vh,40px) 18px;box-shadow:0 30px 70px rgba(0,0,0,.6),0 3px 0 #d9d4c8;text-align:center;color:#1E2B25;transform:translateY(30px) scale(.94);transition:transform 1.4s cubic-bezier(.2,.75,.2,1)}
+.qrbig.on .qcard{transform:none}
+.qcard svg{display:block;width:100%;height:auto}
+.qcard b{display:block;margin-top:14px;font:400 30px 'DM Serif Display',serif;color:#8B2635}
+.qcard span{display:block;font:600 14px 'Work Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.qbase{position:absolute;left:-10px;right:-10px;bottom:-20px;height:22px;border-radius:4px;background:linear-gradient(#a3703f,#6e4524);box-shadow:0 12px 20px rgba(0,0,0,.4)}
+.qtext{margin:14px 0 0;max-width:34ch;text-align:center;font:italic 22px/1.3 'DM Serif Display',serif;color:#f3e3c2;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.qback{font:600 15px 'Work Sans',sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid rgba(247,242,232,.45);background:rgba(20,14,10,.7);color:#F7F2E8;cursor:pointer;backdrop-filter:blur(6px)}
+.qback:focus-visible{outline:3px solid #E9B44C;outline-offset:2px}
+</style>
+<section class="qrbig" id="qrbig" aria-label="Código QR del test">
+<div class="qcard"><svg viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="Código QR del test"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM22 1h1v1h-1zM23 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM23 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM17 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM8 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM21 15h1v1h-1zM26 15h1v1h-1zM31 15h1v1h-1zM1 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM31 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM31 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM20 20h1v1h-1zM23 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM31 20h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM32 22h1v1h-1zM1 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM30 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM32 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM9 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM16 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM9 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM12 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM24 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM15 32h1v1h-1zM21 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1z" fill="#1E2B25"/></svg><b>¡Servicio!</b><span>Escanea y haz el test</span><div class="qbase"></div></div>
+<p class="qtext">Escanea el código con tu móvil para hacer el test de 10 preguntas</p>
+<button class="qback" id="qback">Volver a la carta</button>
+</section>
+<style>
+.pick{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;justify-content:flex-end;gap:12px;padding:24px 20px max(28px,env(safe-area-inset-bottom));background:linear-gradient(transparent 30%,rgba(12,8,5,.92) 70%)}
+.pick.on{display:flex}
+.pick h2{margin:0;font:400 40px/1 'DM Serif Display',serif;color:#f0d9a8}
+.pick p{margin:0 0 6px;color:#F7F2E8;font-size:16px}
+.pick button{min-height:56px;border-radius:14px;font:700 17px 'Work Sans',sans-serif;cursor:pointer}
+.pick .p1{background:#E9B44C;border:0;color:#1b130c}.pick .p2{background:transparent;border:1.5px solid rgba(247,242,232,.6);color:#F7F2E8}
+</style>
+<section class="pick" id="pick" aria-label="Elige qué hacer"><h2>Casa Ley</h2><p>Bienvenido a la mesa. ¿Qué quieres hacer?</p><button class="p1" id="pTest">Hacer el test</button><button class="p2" id="pCarta">Ver la carta</button></section>
+<div class="phone" id="phone" aria-label="Móvil">
+<div class="ph-frame"><div class="ph-screen">
+<div class="cam" id="cam">
+<div class="cam-world"><div class="cam-bg" id="camBg"></div>
+<div class="stand"><svg viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="Código QR del test"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM22 1h1v1h-1zM23 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM23 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM17 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM8 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM21 15h1v1h-1zM26 15h1v1h-1zM31 15h1v1h-1zM1 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM31 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM31 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM20 20h1v1h-1zM23 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM31 20h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM32 22h1v1h-1zM1 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM30 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM32 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM9 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM16 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM9 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM12 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM24 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM15 32h1v1h-1zM21 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1z" fill="#1E2B25"/></svg><b>¡Servicio!</b>Escanea y demuestra lo que sabes<div class="stand-base"></div></div></div>
+<div class="brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="cam-hint" id="camHint">Apunta al código QR</div>
+<div class="cam-shutter" aria-hidden="true"></div>
+<div class="banner" id="banner" role="status"><span class="ic">C</span><span><b>Código QR detectado</b>Abrir «Casa Ley · ¡Servicio!»</span></div>
+</div>
+<div class="app" id="app" aria-live="polite"></div>
+<div class="island" aria-hidden="true"></div>
+</div></div>
+</div>
+
+<style>
+.hud{position:fixed;left:0;right:0;display:flex;justify-content:center;pointer-events:none;padding:14px}
+.hud.top{top:0;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hud.bot{bottom:0}
+.tag{pointer-events:auto;background:rgba(20,14,10,.7);backdrop-filter:blur(6px);border:1px solid rgba(247,242,232,.18);border-radius:10px;padding:8px 14px}
+.tag b{font-family:'DM Serif Display',serif;font-weight:400;font-size:22px;color:#f0d9a8}
+.hint{font-size:13px}
+.bar{pointer-events:auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:rgba(20,14,10,.78);backdrop-filter:blur(6px);border:1px solid rgba(247,242,232,.18);border-radius:14px;padding:8px}
+.bar button{font:600 15px 'Work Sans',sans-serif;min-height:44px;min-width:44px;padding:0 16px;border-radius:9px;border:1px solid rgba(247,242,232,.35);background:transparent;color:var(--ui);cursor:pointer}
+.bar button:hover{background:rgba(247,242,232,.1)}
+.bar button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#1b130c}
+.bar button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media(max-width:560px){.hint{display:none}.bar button{padding:0 12px}}
+</style>
+<div class="hud top">
+<div class="tag"><b>Casa Ley</b></div>
+<div class="tag hint">Leyendo una hoja: rueda o arrastra para bajar · Ctrl + rueda o pellizco para zoom</div>
+</div>
+<div class="hud bot">
+<div class="bar" role="toolbar" aria-label="Controles">
+<button id="b1" aria-pressed="false">Leer hoja 1</button>
+<button id="b2" aria-pressed="false">Leer hoja 2</button>
+<button id="zout" aria-label="Alejar">−</button>
+<button id="zin" aria-label="Acercar">+</button>
+<button id="ball" aria-pressed="true">Ver entera</button>
+<button id="end" class="end">Terminar el servicio</button>
+</div>
+</div>
+
+<script>
+{
+const IW=2720,IH=1536,SW=1270,SH=1587;
+const Q1=[[535,170],[1330,224],[1333,1215],[500,1212]];
+const Q2=[[1400,222],[2203,168],[2250,1220],[1412,1218]];
+function solve(A,b){const n=b.length;for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];for(let r=i+1;r<n;r++){const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}const x=new Array(n);for(let i=n-1;i>=0;i--){let s=b[i];for(let c=i+1;c<n;c++)s-=A[i][c]*x[c];x[i]=s/A[i][i]}return x}
+function homo(q){const src=[[0,0],[SW,0],[SW,SH],[0,SH]],A=[],b=[];for(let i=0;i<4;i++){const[x,y]=src[i],[u,v]=q[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}const h=solve(A,b);return `matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,1)`}
+document.getElementById('s1').style.transform=homo(Q1);
+document.getElementById('s2').style.transform=homo(Q2);
+const stage=document.getElementById('stage'),scene=document.getElementById('scene');
+let k=1,tx=0,ty=0,fit=1;
+function fitAll(){fit=Math.min(innerWidth/IW,innerHeight/IH)}
+function clamp(){const w=IW*k,h=IH*k;tx=w<=innerWidth?(innerWidth-w)/2:Math.min(0,Math.max(innerWidth-w,tx));ty=h<=innerHeight?(innerHeight-h)/2:Math.min(0,Math.max(innerHeight-h,ty))}
+function render(){if(!render.free)clamp();scene.style.transform=`translate(${tx}px,${ty}px) scale(${k})`}
+function press(id){['b1','b2','ball'].forEach(b=>document.getElementById(b).setAttribute('aria-pressed',b===id))}
+function ease(){scene.classList.add('ease');clearTimeout(ease.t);ease.t=setTimeout(()=>scene.classList.remove('ease'),2050)}
+const hole=q=>'M-600 -600H3320V2136H-600Z M'+q.map(p=>p.join(' ')).join(' L')+' Z';
+const d1=document.getElementById('d1'),d2=document.getElementById('d2');d1.setAttribute('d',hole(Q1));d2.setAttribute('d',hole(Q2));
+function dim(n){d1.classList.toggle('on',n===1);d2.classList.toggle('on',n===2)}
+function zoomAt(nk,cx,cy){nk=Math.max(fit,Math.min(fit*9,nk));tx=cx-(cx-tx)*nk/k;ty=cy-(cy-ty)*nk/k;k=nk;render();press(null)}
+function showAll(){ease();render.free=false;k=fit;render();press('ball');dim(0)}
+function showQ(q,id){const xs=q.map(p=>p[0]),ys=q.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const avail=innerHeight-160,hk=avail/(y1-y0),nk=Math.min(innerWidth*.94/(x1-x0),hk*2.4);ease();render.free=true;k=nk;tx=innerWidth/2-(x0+x1)/2*k;ty=nk*(y1-y0)<=avail?66+avail/2-(y0+y1)/2*k:70-y0*k;render();press(id);dim(id==='b1'?1:2)}
+const pts=new Map();let sx=0,sy=0,stx=0,sty=0,p0=0,k0=1,moved=false;
+stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;if(pts.size===2){const[a,b]=[...pts.values()];p0=Math.hypot(a.x-b.x,a.y-b.y);k0=k}else{sx=e.clientX;sy=e.clientY;stx=tx;sty=ty;stage.classList.add('grab')}});
+stage.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){const[a,b]=[...pts.values()];zoomAt(k0*Math.hypot(a.x-b.x,a.y-b.y)/p0,(a.x+b.x)/2,(a.y+b.y)/2);return}if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>3)moved=true;tx=stx+e.clientX-sx;ty=sty+e.clientY-sy;render()});
+function up(e){pts.delete(e.pointerId);if(!pts.size)stage.classList.remove('grab')}
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+stage.addEventListener('wheel',e=>{e.preventDefault();if(render.free&&!e.ctrlKey){tx-=e.deltaX;ty-=e.deltaY;render();return}zoomAt(k*Math.exp(-e.deltaY*.0018),e.clientX,e.clientY)},{passive:false});
+stage.addEventListener('dblclick',e=>{const ix=(e.clientX-tx)/k;if(k>fit*1.6){showAll();return}if(ix<1366)showQ(Q1,'b1');else showQ(Q2,'b2')});
+document.getElementById('b1').addEventListener('click',()=>showQ(Q1,'b1'));
+document.getElementById('b2').addEventListener('click',()=>showQ(Q2,'b2'));
+document.getElementById('ball').addEventListener('click',showAll);
+document.getElementById('zin').addEventListener('click',()=>zoomAt(k*1.4,innerWidth/2,innerHeight/2));
+document.getElementById('zout').addEventListener('click',()=>zoomAt(k/1.4,innerWidth/2,innerHeight/2));
+addEventListener('keydown',e=>{if(mode!=='carta')return;if(e.key==='1')showQ(Q1,'b1');else if(e.key==='2')showQ(Q2,'b2');else if(e.key==='0'||e.key==='Escape')showAll();else if(e.key==='+'||e.key==='=')document.getElementById('zin').click();else if(e.key==='-')document.getElementById('zout').click()});
+addEventListener('resize',()=>{fitAll();showAll()});
+fitAll();k=fit;render();
+
+/* ambiente de restaurante generado en el navegador */
+let ac=null,master=null,want=true,timer=null,clinkT=null,murmG=null;
+function mtof(m){return 440*Math.pow(2,(m-69)/12)}
+function impulse(){const len=ac.sampleRate*2.6,b=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}return b}
+function note(m,t,dur,vol,bus){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),g2=ac.createGain();o.type='sine';o2.type='triangle';o.frequency.value=mtof(m);o2.frequency.value=mtof(m)*2;g2.gain.value=.12;o2.connect(g2).connect(g);o.connect(g);g.connect(bus);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(vol*.35,t+.6);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05)}
+const prog=[[38,[65,69,72,76]],[43,[65,69,71,76]],[36,[64,67,71,74]],[45,[61,64,67,70]]],mel=[74,76,77,79,81,84],beat=60/68;
+let bar=0,next=0,bus=null;
+function sched(){while(next<ac.currentTime+1.5){const[bs,ch]=prog[bar%4],t=next;ch.forEach((m,i)=>note(m,t+i*.025,beat*3.6,.05,bus));note(bs,t,beat*1.8,.09,bus);note(bs+7,t+beat*2,beat*1.8,.07,bus);for(let b=0;b<4;b++)if(Math.random()<.4)note(mel[Math.floor(Math.random()*mel.length)],t+b*beat+beat/2,beat*1.4,.035,bus);next+=beat*4;bar++}}
+function clink(){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),p=ac.createStereoPanner();o.frequency.value=2400+Math.random()*2200;p.pan.value=Math.random()*1.6-.8;g.gain.setValueAtTime(.012,t);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(g).connect(p).connect(master);o.start(t);o.stop(t+.55);clinkT=setTimeout(clink,3000+Math.random()*6000)}
+function startAudio(){
+ if(!ac){
+  ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+  const rev=ac.createConvolver();rev.buffer=impulse();const wet=ac.createGain();wet.gain.value=.35;rev.connect(wet).connect(master);
+  bus=ac.createGain();bus.gain.value=.55;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;bus.connect(lp);lp.connect(master);lp.connect(rev);
+  const len=ac.sampleRate*6,nb=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=nb.getChannelData(c);let last=0;for(let i=0;i<len;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*3.5}}
+  const ns=ac.createBufferSource();ns.buffer=nb;ns.loop=true;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=650;bp.Q.value=.6;murmG=ac.createGain();murmG.gain.value=.3;ns.connect(bp).connect(murmG).connect(master);ns.start();
+  next=ac.currentTime+.2;
+ }
+ ac.resume();master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(.16,ac.currentTime,1.2);
+ clearInterval(timer);timer=setInterval(()=>{sched();murmG.gain.setTargetAtTime(.22+Math.random()*.16,ac.currentTime,1.5)},400);sched();
+ clearTimeout(clinkT);clinkT=setTimeout(clink,2500);
+}
+function kick(){try{startAudio()}catch(err){}}['pointerdown','keydown','touchstart','wheel'].forEach(ev=>addEventListener(ev,kick,{once:true,capture:true,passive:true}));try{startAudio()}catch(err){}
+
+/* fin del servicio: carta fuera, mesa con QR, móvil y test */
+const $=id=>document.getElementById(id);
+const phone=$('phone'),cam=$('cam'),app=$('app'),mesa=$('mesa'),toast=$('toast'),banner=$('banner'),camBg=$('camBg');
+const huds=document.querySelectorAll('.hud');
+let mode='carta',timers=[],direct=false;
+function later(f,ms){timers.push(setTimeout(f,ms))}
+function fitPhone(){
+ const mob=innerWidth<=520,s=mob?1:Math.min(innerHeight*0.94/844,1);phone.style.setProperty('--ps',s);
+ const sw=mob?innerWidth:364,sh=mob?innerHeight:818,bw=228/0.093,bh=bw*112/198;
+ camBg.style.backgroundSize=bw+'px '+bh+'px';
+ camBg.style.backgroundPosition=(sw/2+20-0.428*bw)+'px '+(sh*0.46+20-0.692*bh)+'px';
+}
+function say(t,ms){toast.textContent=t;toast.classList.add('on');later(()=>toast.classList.remove('on'),ms||2000)}
+function openApp(){banner.classList.add('tap');later(()=>{app.classList.add('on');phone.classList.add('flat');mode='quiz';intro()},250)}
+banner.addEventListener('click',()=>{if(mode==='mesa'){timers.forEach(clearTimeout);timers=[];openApp()}});
+function endService(){
+ if(mode!=='carta')return;mode='mesa';kick();showAll();huds.forEach(h=>h.classList.add('gone'));
+ later(()=>stage.classList.add('away'),500);
+ later(()=>{mesa.classList.add('on');say('Le devuelves la carta al camarero…',2200)},1300);
+ later(()=>say('En la mesa hay un código QR',1600),3800);
+ later(()=>{mesa.classList.add('push');phone.classList.add('on')},5300);
+ later(()=>{cam.classList.add('found');$('camHint').textContent='Código detectado'},7300);
+ later(()=>banner.classList.add('on'),7800);
+ later(openApp,9300);
+}
+function backToCarta(){
+ timers.forEach(clearTimeout);timers=[];
+ $('qrbig').classList.remove('on');app.classList.remove('on');phone.classList.remove('on','flat');
+ later(()=>{cam.classList.remove('found');banner.classList.remove('on','tap');$('camHint').textContent='Apunta al código QR'},900);
+ mesa.classList.remove('push');later(()=>mesa.classList.remove('on'),500);
+ later(()=>{stage.classList.add('back-in');stage.classList.remove('away');huds.forEach(h=>h.classList.remove('gone'));mode='carta';showAll()},1100);
+ later(()=>stage.classList.remove('back-in'),2600);
+}
+$('end').addEventListener('click',endService);$('qback').addEventListener('click',backToCarta);
+
+const A3=['Contra la dignidad','Abusa de menores','Subliminal','Producto con reglas propias','Engañosa, desleal o agresiva','Es lícito, se sirve'],K3=['a','b','c','d','e','✓'];
+const QS=[
+{b:'Aperitivo',c:'Tu prima Lucía',o:'Sube a Instagram una foto de su cena. No tiene ningún negocio y nadie le paga.',q:'¿Es publicidad?',opts:['Sí, es publicidad','No, no lo es'],a:1,art:'Art. 2',x:'Solo es publicidad si sale de una actividad comercial, industrial, artesanal o profesional y busca que contrates algo. Una foto personal no lo es.'},
+{b:'Aperitivo',c:'Folleto de Miga de Oro',o:'La panadería reparte folletos por el barrio con un 2x1 en barras.',q:'¿Quién es el anunciante?',opts:['La panadería Miga de Oro','El vecino que lo lee','La imprenta que lo imprime'],a:0,art:'Arts. 2 y 8',x:'El anunciante es la persona o empresa en cuyo interés se hace la publicidad: la que quiere vender.'},
+{b:'Platos retirados',c:'Neumáticos Rayo',o:'Una valla con una modelo en bikini tumbada sobre una rueda. Nada más.',q:'¿Qué hacemos con este anuncio?',opts:A3,k:K3,a:0,art:'Art. 3.a',x:'Usa el cuerpo de la mujer como simple objeto, sin relación con el producto: atenta contra la dignidad y los derechos constitucionales.'},
+{b:'Platos retirados',c:'Juguetes Dino-Blaster',o:'«¡Todos tus amigos ya lo tienen! Insiste hasta que papá y mamá te lo compren».',q:'¿Qué hacemos con este anuncio?',opts:A3,k:K3,a:1,art:'Art. 3.b',x:'Se aprovecha de la inexperiencia de los niños y los pone a convencer a sus padres.'},
+{b:'Platos retirados',c:'Refrescos Glup',o:'Esconde su lata en un fotograma de una película que dura una fracción de segundo.',q:'¿Qué hacemos con este anuncio?',opts:A3,k:K3,a:2,art:'Arts. 3.c y 4',x:'Es publicidad subliminal: actúa sobre ti sin que la percibas de forma consciente.'},
+{b:'Platos retirados',c:'Zumos Huerta',o:'Pone «100 % natural, sin azúcar» en el envase, pero el zumo lleva azúcar añadido y colorantes.',q:'¿Qué hacemos con este anuncio?',opts:A3,k:K3,a:4,art:'Art. 3.e',x:'Es publicidad engañosa: te hace creer algo falso. La ley la considera competencia desleal (Ley 3/1991).'},
+{b:'Licores y recetas',c:'Ginebra Nébula, 40°',o:'Quiere emitir su anuncio en televisión a las 02:15 de la madrugada.',q:'¿Se puede emitir?',opts:['Sí, se sirve','No, vuelve a cocina'],a:0,art:'Art. 5.5',x:'Las bebidas de más de 20° solo pueden anunciarse en tele, radio o vídeo entre la 1:00 y las 5:00. A las 02:15 sí se puede.'},
+{b:'Reclamaciones',c:'Hoja de reclamaciones',o:'Un anuncio ilícito te ha perjudicado y quieres reclamar.',q:'¿A qué ley remite el art. 6?',opts:['Ley 3/1991, de Competencia Desleal','Código Penal','Ley de Propiedad Intelectual'],a:0,art:'Art. 6',x:'El art. 6 remite a las acciones de la Ley de Competencia Desleal: pedir que el anuncio pare, que se rectifique o que te indemnicen, entre otras.'},
+{b:'Maridajes',c:'Brote Studio + Radio Faro',o:'La agencia paga por tarifa 20 segundos de radio y la emisora los emite.',q:'¿Qué contrato es?',opts:['Contrato de publicidad','Contrato de difusión','Contrato de creación','Contrato de patrocinio'],a:1,art:'Art. 17',x:'En el contrato de difusión, el medio cede espacio o tiempo a cambio de su tarifa y se encarga de emitirlo.'},
+{b:'Maridajes',c:'Miga de Oro + CD Barrio Alto',o:'La panadería paga las camisetas del equipo de fútbol y su logo va en el pecho.',q:'¿Qué contrato es?',opts:['Contrato de publicidad','Contrato de difusión','Contrato de creación','Contrato de patrocinio'],a:3,art:'Art. 22',x:'En el patrocinio, el patrocinador da una ayuda económica para una actividad y el patrocinado colabora en su publicidad.'}
+];
+let qi=0,res=[];
+function top(){const n=Math.min(qi+1,QS.length);return `<div class="a-top"><div class="row"><span class="a-brand">Casa Ley</span><span class="a-count">${mode==='done'?'Servicio terminado':'Comanda '+n+' de '+QS.length}</span></div><div class="a-prog">${QS.map((_,i)=>`<i class="${res[i]===true?'ok':res[i]===false?'ko':i===qi&&mode!=='done'?'now':''}"></i>`).join('')}</div></div>`}
+function intro(){qi=0;res=[];app.innerHTML=top()+`<div class="a-body"><div class="hero"><div class="plate">10</div><h2>Mesa 7, ¿pedimos?</h2><p>Diez comandas sobre la Ley General de Publicidad. Decide qué anuncios se sirven y cuáles vuelven a cocina. Cada respuesta trae su explicación.</p></div><button class="cta" id="go">Empezar el servicio</button>${direct?'':'<button class="cta alt" id="back">Volver a la carta</button>'}</div>`;$('go').onclick=ask;if($('back'))$('back').onclick=backToCarta}
+function ask(){const q=QS[qi],keys=q.k||['A','B','C','D'];
+ app.innerHTML=top()+`<div class="a-body"><div class="ticket2"><span class="lab">${q.b}</span><h2>${q.c}</h2><p>${q.o}</p></div><p class="q">${q.q}</p><div class="opts2">${q.opts.map((o,i)=>`<button data-i="${i}"><span class="k">${keys[i]}</span>${o}</button>`).join('')}</div></div><div class="sheet2" id="sh"></div>`;
+ app.querySelectorAll('.opts2 button').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+}
+function answer(i){const q=QS[qi],ok=i===q.a;res[qi]=ok;
+ app.querySelectorAll('.opts2 button').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
+ const last=qi===QS.length-1,sh=$('sh');
+ sh.className='sheet2 '+(ok?'ok':'ko');sh.innerHTML=`<h3>${ok?'¡Bien servido!':'Devuelto a cocina'}</h3><span class="art">${q.art}</span><p>${q.x}</p><button class="cta${ok?'':' wine'}" id="nx">${last?'Ver la cuenta':'Siguiente comanda'}</button>`;
+ app.querySelector('.a-top').outerHTML=top();
+ requestAnimationFrame(()=>sh.classList.add('on'));$('nx').onclick=()=>{if(last)done();else{qi++;ask()}};
+}
+function done(){mode='done';const h=res.filter(Boolean).length,s=h>=9?3:h>=7?2:h>=4?1:0;
+ const msg=['La inspección ha cerrado la cocina. Repasa la carta y vuelve a intentarlo.','Una estrella: vas bien, pero la cocina necesita repaso.','Dos estrellas: casi todo bien servido.','Tres estrellas: el chef te ofrece un puesto fijo.'][s];
+ const blocks=[...new Set(QS.map(q=>q.b))];
+ app.innerHTML=top()+`<div class="a-body"><div class="hero"><div class="stars2" aria-label="${s} de 3 estrellas">${'★'.repeat(s)}<span>${'★'.repeat(3-s)}</span></div><h2>${h} de 10 bien servidas</h2><p>${msg}</p></div><div class="sum">${blocks.map(b=>{const idx=QS.map((q,i)=>q.b===b?i:-1).filter(i=>i>=0);return `<div><span>${b}</span><b>${idx.filter(i=>res[i]).length}/${idx.length}</b></div>`}).join('')}</div><button class="cta" id="again">Repetir el servicio</button><button class="cta alt" id="back">${direct?'Ver la carta':'Volver a la carta'}</button></div>`;
+ $('again').onclick=()=>{mode='quiz';intro();ask()};$('back').onclick=()=>{direct=false;backToCarta()};
+}
+addEventListener('resize',fitPhone);fitPhone();
+function openDirect(){timers.forEach(clearTimeout);timers=[];$('pick').classList.remove('on');$('qrbig').classList.remove('on');direct=true;mode='quiz';stage.classList.add('away');huds.forEach(h=>h.classList.add('gone'));mesa.classList.add('on','push');phone.classList.add('on','flat');app.classList.add('on');intro()}
+$('pTest').onclick=openDirect;$('pCarta').onclick=()=>$('pick').classList.remove('on');
+addEventListener('hashchange',()=>{if(location.hash==='#servicio'&&mode!=='quiz')openDirect()});
+if(location.hash==='#servicio')openDirect();
+}
+</script>
+</body>
+</html>
